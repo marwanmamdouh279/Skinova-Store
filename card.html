@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Skinova</title>
+
+  <!-- BASE PATH -->
+  <base href="assets">
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arapey:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= RESET ================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Arapey', serif;
+      background-color: #F6E6E7;
+      color: #864F50;
+    }
+
+    /* ================= HEADER ================= */
+
+    .header {
+      padding: 24px 80px;
+      border-bottom: 1px solid rgba(134, 79, 80, 0.15);
+      background-color: #F6E6E7;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo img {
+      height: 42px;
+    }
+
+    .logo span {
+      font-size: 30px;
+      letter-spacing: 3px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 48px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #864F50;
+      font-size: 18px;
+      letter-spacing: 2px;
+      padding: 10px 26px;
+      border-radius: 30px;
+    }
+
+    .nav a.active {
+      background-color: rgba(134, 79, 80, 0.2);
+    }
+
+    .icons {
+      display: flex;
+      gap: 28px;
+    }
+
+    .icons img {
+      width: 100px;
+      cursor: pointer;
+    }
+
+    .cart-section {
+  padding: 100px 80px;
+  text-align: center;
+  background: #f7eaea;
+  color: #864f50;
+}
+
+.cart-section h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.cart-section .subtitle {
+  font-size: 20px;
+  margin-bottom: 50px;
+}
+
+.cart-box {
+  border: 1px solid rgba(134,79,80,.4);
+  border-radius: 30px;
+  padding: 30px;
+}
+
+.cart-header {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1fr 1fr;
+  padding: 20px;
+  background: #f3e1e3;
+  border-radius: 20px;
+  font-size: 20px;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1fr 1fr;
+  align-items: center;
+  background: #f3e1e3;
+  border-radius: 20px;
+  padding: 25px;
+  margin-top: 20px;
+}
+
+.product {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.product img {
+  width: 90px;
+  border-radius: 20px;
+}
+
+.product h3 {
+  font-size: 22px;
+}
+
+.product p {
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+.product a {
+  font-size: 14px;
+  color: #864f50;
+  text-decoration: underline;
+}
+
+.price,
+.total {
+  font-size: 20px;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border-radius: 30px;
+  padding: 8px 14px;
+  justify-content: center;
+}
+
+.quantity button {
+  border: none;
+  background: #864f50;
+  color: #fff;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.quantity span {
+  font-size: 18px;
+}
+
+
+.checkout-summary {
+  display: flex;
+  justify-content: center;
+  margin: 80px 0 120px;
+}
+
+.summary-box {
+  width: 820px;
+  background: #f7eaea;
+  border: 1px solid rgba(134,79,80,.4);
+  border-radius: 30px;
+  padding: 35px 30px;
+  color: #864f50;
+}
+
+.summary-box .row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.summary-box .discount {
+  color: #b16b6b;
+}
+
+.summary-box hr {
+  border: none;
+  border-top: 1px solid rgba(134,79,80,.3);
+  margin: 20px 0;
+}
+
+.summary-box .total {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.summary-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+.summary-buttons a {
+  padding: 14px 26px;
+  border-radius: 30px;
+  font-size: 16px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-outline {
+  border: 1px solid #864f50;
+  color: #864f50;
+  background: transparent;
+}
+
+.btn-fill {
+  background: #c08983;
+  color: #fff;
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+  background: linear-gradient(135deg, #c98f88, #d7a29c);
+  color: #fff;
+  padding: 100px 80px 40px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 80px;
+  margin-bottom: 60px;
+}
+
+/* Logo & social */
+.footer-brand img {
+  width: 200px;
+  margin-bottom: 20px;
+}
+
+.footer-social {
+  display: flex;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.footer-social img {
+  width: 250px;
+  cursor: pointer;
+}
+
+/* Footer columns */
+.footer h4 {
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.footer ul {
+  list-style: none;
+}
+
+.footer ul li {
+  margin-bottom: 14px;
+  font-size: 18px;
+}
+
+/* Bottom */
+.footer-bottom {
+  text-align: center;
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+    
+  </style>
+</head>
+<body>
+
+      <!-- ================= HEADER ================= -->
+
+  <header class="header">
+    <div class="header-inner">
+
+      <div class="logo">
+        <img src="LOGO.png" alt="Skinova Logo">
+        <span>SKINOVA</span>
+      </div>
+
+      <nav class="nav">
+  <a href="skinova.html">HOME</a>
+  <a href="#">ABOUT</a>
+  <a href="shop.html">SHOP</a>
+  <a href="card.html">CARD</a>
+</nav>
+
+
+      <div class="icons">
+        <img src="icons-Photoroom.png" alt="User / Cart">
+      </div>
+
+    </div>
+  </header>
+
+  <section class="cart-section">
+  <h1>YOUR CARD</h1>
+  <p class="subtitle">Review Your Selected Products To Checkout</p>
+
+  <div class="cart-box">
+
+    <div class="cart-header">
+      <span>Product</span>
+      <span>Price</span>
+      <span>Quantity</span>
+      <span>Total</span>
+    </div>
+
+    <!-- Item -->
+    <div class="cart-item">
+      <div class="product">
+        <img src="SUREEM.png" alt="">
+        <div>
+          <h3>Glow Serum</h3>
+          <p>lighting and glow effect<br>for your skin</p>
+          <a href="#">Remove</a>
+        </div>
+      </div>
+
+      <div class="price">550 LE</div>
+
+      <div class="quantity">
+        <button>+</button>
+        <span>1</span>
+        <button>-</button>
+      </div>
+
+      <div class="total">550 LE</div>
+    </div>
+
+    <!-- Item -->
+    <div class="cart-item">
+      <div class="product">
+        <img src="CREAM.png" alt="">
+        <div>
+          <h3>Hydrating Cream</h3>
+          <p>active and natural effect<br>for your skin</p>
+          <a href="#">Remove</a>
+        </div>
+      </div>
+
+      <div class="price">300 LE</div>
+
+      <div class="quantity">
+        <button>+</button>
+        <span>2</span>
+        <button>-</button>
+      </div>
+
+      <div class="total">600 LE</div>
+    </div>
+
+    <!-- Item -->
+    <div class="cart-item">
+      <div class="product">
+        <img src="cleanser.png" alt="">
+        <div>
+          <h3>Hydrating Cleanser</h3>
+          <p>clean and glow effect<br>for your skin</p>
+          <a href="#">Remove</a>
+        </div>
+      </div>
+
+      <div class="price">550 LE</div>
+
+      <div class="quantity">
+        <button>+</button>
+        <span>1</span>
+        <button>-</button>
+      </div>
+
+      <div class="total">550 LE</div>
+    </div>
+
+    <!-- Item -->
+    <div class="cart-item">
+      <div class="product">
+        <img src="shamboo.png" alt="">
+        <div>
+          <h3>Hydrating Shampoo</h3>
+          <p>lighting and healthy effect<br>for your hair</p>
+          <a href="#">Remove</a>
+        </div>
+      </div>
+
+      <div class="price">550 LE</div>
+
+      <div class="quantity">
+        <button>+</button>
+        <span>2</span>
+        <button>-</button>
+      </div>
+
+      <div class="total">1100 LE</div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="checkout-summary">
+  <div class="summary-box">
+
+    <div class="row">
+      <span>Subtotal:</span>
+      <span>4550 LE</span>
+    </div>
+
+    <div class="row">
+      <span>Sales Tax:</span>
+      <span>12 LE</span>
+    </div>
+
+    <div class="row">
+      <span>Shipping:</span>
+      <span>200 LE</span>
+    </div>
+
+    <div class="row">
+      <span>10%Off Coupon</span>
+      <span class="discount">-100 LE</span>
+    </div>
+
+    <hr>
+
+    <div class="row total">
+      <span>Grand Total</span>
+      <span>4663 LE</span>
+    </div>
+
+    <div class="summary-buttons">
+      <a href="shop.html" class="btn-outline">← Continue Shopping</a>
+<a href="payment.html" class="btn-fill">Checkout →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+  <div class="footer-top">
+
+    <!-- Brand -->
+    <div class="footer-brand">
+      <img src="LOGO WHIGHT.png" alt="Skinova Logo">
+      <h1>SKINOVA</h1>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+
+
+      <div class="footer-social">
+        <img src="SOCIAL MEDIA.png" alt="Facebook">
+       
+      </div>
+    </div>
+
+    <!-- Company -->
+    <div>
+      <h1>Company</h1>
+      <br>
+      <ul>
+        <li>About Us</li>
+        <li>All Product</li>
+        <li>About Us</li>
+      </ul>
+    </div>
+
+    <!-- Customer Services -->
+    <div>
+      <h1>Customer Services</h1>
+      <br>
+      <ul>
+        <li>My Account</li>
+        <li>Track Your Order</li>
+        <li>Return</li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h1>Contact Info</h1>
+      <br>
+      <ul>
+        <li>01096092843</li>
+        <li>SKINOVA@gmail.com</li>
+        <li>ELSHEROQ-58</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 All Rights Reserved
+  </div>
+
+</footer>
+

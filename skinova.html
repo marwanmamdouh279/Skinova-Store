@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Skinova</title>
+
+  <base href="assets">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arapey:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Arapey', serif;
+      background-color: #F6E6E7;
+      color: #864F50;
+    }
+
+
+    .header {
+      padding: 24px 80px;
+      border-bottom: 1px solid rgba(134, 79, 80, 0.15);
+      background-color: #F6E6E7;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo img {
+      height: 42px;
+    }
+
+    .logo span {
+      font-size: 30px;
+      letter-spacing: 3px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 48px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: #864F50;
+      font-size: 18px;
+      letter-spacing: 2px;
+      padding: 10px 26px;
+      border-radius: 30px;
+    }
+
+    .nav a.active {
+      background-color: rgba(134, 79, 80, 0.2);
+    }
+
+    .icons {
+      display: flex;
+      gap: 28px;
+    }
+
+    .icons img {
+      width: 100px;
+      cursor: pointer;
+    }
+
+
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: calc(120vh - 120px);
+      background-image: url("HOME PAGE (1).png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding: 0 120px;
+    }
+
+    .hero-text {
+      max-width: 520px;
+    }
+
+    .hero-text h5 {
+      font-size: 18px;
+      letter-spacing: 3px;
+      margin-bottom: 32px;
+    }
+
+    .hero-text p {
+      font-size: 24px;
+      line-height: 1.9;
+      margin-bottom: 48px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      padding: 18px 48px;
+      background-color: #864F50;
+      color: #F6E6E7;
+      text-decoration: none;
+      border-radius: 40px;
+      font-size: 18px;
+      letter-spacing: 2px;
+    }
+
+.featured {
+  padding: 120px 80px 80px;
+  text-align: center;
+}
+
+.featured h1 {
+  font-size: 42px;
+  margin-bottom: 16px;
+}
+
+.featured p.subtitle {
+  font-size: 28px;
+  margin-bottom: 80px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 60px;
+}
+
+.product-card {
+  background: #F6E6E7;
+  border-radius: 24px;
+  padding: 40px 30px;
+  border: 1px solid rgba(134, 79, 80, 0.3);
+}
+
+.product-card img {
+  width: 300%;
+  max-width: 400px;
+  margin-bottom: 32px;
+}
+
+.product-card h4 {
+  font-size: 22px;
+  margin-bottom: 24px;
+}
+
+.product-card .btn {
+  display: inline-block;
+  padding: 12px 32px;
+  background-color: #bc807b;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 30px;
+}
+
+
+.discount-bar {
+  margin-top: 100px;
+  background-color: #C88F8A;
+  color: #fff;
+  padding: 24px 0;
+  font-size: 30px;
+  letter-spacing: 2px;
+}
+/* ================= ABOUT SECTION ================= */
+
+.about {
+  padding: 120px 80px;
+  background-color: #F6E6E7;
+}
+
+.about-top {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  margin-bottom: 120px;
+}
+
+/* Image */
+.about-image img {
+  width: 100%;
+  border-radius: 30px;
+}
+
+/* Text */
+.about-text h1 {
+  font-size: 42px;
+  margin-bottom: 32px;
+}
+
+.about-text p {
+  font-size: 30px;
+  line-height: 1.9;
+}
+
+/* ================= MISSION ================= */
+
+.mission {
+  text-align: center;
+}
+
+.mission h1 {
+  font-size: 42px;
+  margin-bottom: 32px;
+}
+
+.mission p {
+  font-size: 30px;
+  line-height: 1.9;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ================= FEATURES SECTION ================= */
+
+.features {
+  padding: 120px 80px;
+  background-color: #F6E6E7;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 80px;
+  text-align: center;
+}
+
+/* Icon */
+.feature-item img {
+  width: 250px;
+  margin-bottom: 32px;
+}
+
+/* Title */
+.feature-item h1 {
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+
+/* Description */
+.feature-item p {
+  font-size: 22px;
+  line-height: 1.8;
+  max-width: 360px;
+  margin: 0 auto;
+}
+/* ================= FOOTER ================= */
+
+.footer {
+  background: linear-gradient(135deg, #c98f88, #d7a29c);
+  color: #fff;
+  padding: 100px 80px 40px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 80px;
+  margin-bottom: 60px;
+}
+
+/* Logo & social */
+.footer-brand img {
+  width: 200px;
+  margin-bottom: 20px;
+}
+
+.footer-social {
+  display: flex;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.footer-social img {
+  width: 250px;
+  cursor: pointer;
+}
+
+/* Footer columns */
+.footer h4 {
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.footer ul {
+  list-style: none;
+}
+
+.footer ul li {
+  margin-bottom: 14px;
+  font-size: 18px;
+}
+
+/* Bottom */
+.footer-bottom {
+  text-align: center;
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+
+  <header class="header">
+    <div class="header-inner">
+
+      <div class="logo">
+        <img src="LOGO.png" alt="Skinova Logo">
+        <span>SKINOVA</span>
+      </div>
+
+      <nav class="nav">
+  <a href="skinova.html">HOME</a>
+  <a href="#">ABOUT</a>
+  <a href="shop.html">SHOP</a>
+  <a href="card.html">CARD</a>
+</nav>
+
+
+      <div class="icons">
+        <img src="icons-Photoroom.png" alt="User / Cart">
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <br>
+        <br>
+        <br>
+    
+        <h1>WELCOME TO SKINOVA</h1>
+         <br>
+        <br>
+        <br>
+    
+        <h1>
+          Discover gentle, effective skincare designed to hydrate,
+          nourish, and reveal your natural glow.
+        <h1>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+      
+
+
+        <a href="shop.html" class="hero-btn">SHOP NOW</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURED PRODUCTS ================= -->
+
+<section class="featured">
+  <h1>Featured Products</h1>
+  <p class="subtitle">Our products are deeply hydrate your skin</p>
+
+  <div class="products">
+
+    <div class="product-card">
+      <img src="cleanser.png" alt="Hydrating Cleanser">
+      <h2>Hydrating Cleanser</h2>
+      <a href="card.html" class="btn">Order Now</a>
+    </div>
+
+    <div class="product-card">
+      <img src="SUREEM.png" alt="Glow Serum">
+      <h2>Glow Serum</h2>
+      <a href="card.html" class="btn">Order Now</a>
+    </div>
+
+    <div class="product-card">
+      <img src="cream.png" alt="Hydrating Cream">
+      <h2>Hydrating Cream</h2>
+      <a href="card.html" class="btn">Order Now</a>
+    </div>
+
+  </div>
+
+  <div class="discount-bar">
+    20% DISCOUNT &nbsp; 20% DISCOUNT &nbsp; 20% DISCOUNT &nbsp;
+    20% DISCOUNT &nbsp; 20% DISCOUNT
+  </div>
+</section>
+<!-- ================= ABOUT SKINOVA ================= -->
+
+<section class="about">
+
+  <div class="about-top">
+
+    <!-- Image -->
+    <div class="about-image">
+      <img src="about.png" alt="Skinova Products">
+    </div>
+
+    <!-- Text -->
+    <div class="about-text">
+      <h1>ABOUT SKINOVA</h1>
+      <p>
+        SKINOVA is a modern skincare brand dedicated to enhancing natural beauty
+        through gentle, effective, and thoughtfully crafted products.
+        We combine science-backed ingredients with elegant design to deliver
+        high-quality skincare solutions that nourish, hydrate, and restore the skin.
+        Our mission is to provide a luxurious yet accessible skincare experience,
+        focusing on simplicity, transparency, and results that you can trust every day.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- ================= MISSION ================= -->
+
+  <div class="mission">
+    <h1>SKINOVA MISSION</h1>
+    <p>
+      At SKINOVA, every skin deserves care. That’s why we focus on creating
+      high-quality products designed to hydrate, nourish, and enhance your skin’s
+      natural beauty.
+    </p>
+  </div>
+
+</section>
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+  <div class="features-grid">
+
+    <div class="feature-item">
+      <img src="_ABOUT SECTIONS.png" alt="Deep Hydration">
+      <h1>DEEP Hydration</h1>
+      <p>
+        Provides deep hydration and long-lasting moisture for the skin.
+        Formulated to help restore softness, elasticity, and a healthy glow.
+      </p>
+    </div>
+
+    <div class="feature-item">
+      <img src="__ABOUT SECTIONS.png" alt="Natural Ingredients">
+      <h1>Natural Ingredients</h1>
+      <p>
+        Made with carefully selected natural ingredients.
+        Free from harsh chemicals, helping to nourish the skin gently and effectively.
+      </p>
+    </div>
+
+    <div class="feature-item">
+      <img src="___ABOUT SECTIONS.png" alt="Suitable for the Skin">
+      <h1>Suitable for the Skin</h1>
+      <p>
+        Dermatologically tested to suit different skin types.
+        Gentle formulas that respect your skin and maintain its natural balance.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+  <div class="footer-top">
+
+    <!-- Brand -->
+    <div class="footer-brand">
+      <img src="LOGO WHIGHT.png" alt="Skinova Logo">
+      <h1>SKINOVA</h1>
+      <br>
+      <br>
+      <br>
+      <br>
+      <br>
+
+
+      <div class="footer-social">
+        <img src="SOCIAL MEDIA.png" alt="Facebook">
+       
+      </div>
+    </div>
+
+    <!-- Company -->
+    <div>
+      <h1>Company</h1>
+      <br>
+      <ul>
+        <li>About Us</li>
+        <li>All Product</li>
+        <li>About Us</li>
+      </ul>
+    </div>
+
+    <!-- Customer Services -->
+    <div>
+      <h1>Customer Services</h1>
+      <br>
+      <ul>
+        <li>My Account</li>
+        <li>Track Your Order</li>
+        <li>Return</li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h1>Contact Info</h1>
+      <br>
+      <ul>
+        <li>01096092843</li>
+        <li>SKINOVA@gmail.com</li>
+        <li>ELSHEROQ-58</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 All Rights Reserved
+  </div>
+
+</footer>
+
+
+
+</body>
+</html>
